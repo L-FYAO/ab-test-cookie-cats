@@ -1,0 +1,36 @@
+﻿表,字段,DuckDB类型,中文说明,键或连接,缺失行数
+orders,order_id,VARCHAR,订单唯一编号，连接各订单相关表,reviews.order_id → orders.order_id; order_items.order_id → orders.order_id,0
+orders,customer_id,VARCHAR,订单对应客户记录编号；不是跨订单的独立顾客编号,orders.customer_id → customers.customer_id,0
+orders,order_status,VARCHAR,订单在源数据快照中的状态,,0
+orders,order_purchase_timestamp,TIMESTAMP,下单时间；源资料未给时区转换依据,,0
+orders,order_approved_at,TIMESTAMP,支付批准时间,,72
+orders,order_delivered_carrier_date,TIMESTAMP,订单交付承运商时间,,1144
+orders,order_delivered_customer_date,TIMESTAMP,订单送达客户时间；未送达为空,,1675
+orders,order_estimated_delivery_date,TIMESTAMP,预计送达日期；需自行说明逾期口径,,0
+customers,customer_id,VARCHAR,订单对应客户记录编号；不是跨订单的独立顾客编号,orders.customer_id → customers.customer_id,0
+customers,customer_unique_id,VARCHAR,跨订单顾客匿名编号；本题不要求推断身份,,0
+customers,customer_city,VARCHAR,客户所在城市,,0
+customers,customer_state,VARCHAR,客户州代码,,0
+reviews,review_row_id,BIGINT,按源评价文件行序生成的追踪行号；不代表一订单一评价,主键组成,0
+reviews,review_id,VARCHAR,源评价编号；不能未经核验当作全表唯一键,,0
+reviews,order_id,VARCHAR,订单唯一编号，连接各订单相关表,reviews.order_id → orders.order_id,0
+reviews,review_score,BIGINT,1—5评价分数；为订单评价,,0
+reviews,review_creation_date,TIMESTAMP,评价调查建立日期,,0
+reviews,review_answer_timestamp,TIMESTAMP,客户填写评价时间,,0
+order_items,order_id,VARCHAR,订单唯一编号，连接各订单相关表,order_items.order_id → orders.order_id,0
+order_items,order_item_id,BIGINT,订单内明细序号；与order_id组成明细键,主键组成,0
+order_items,product_id,VARCHAR,商品编号，连接products,order_items.product_id → products.product_id,0
+order_items,seller_id,VARCHAR,卖家编号，连接sellers,order_items.seller_id → sellers.seller_id,0
+order_items,shipping_limit_date,TIMESTAMP,该明细卖家发货截止时间,,0
+order_items,price,DOUBLE,该订单明细商品价格，巴西雷亚尔；不含本列外的运费,,0
+order_items,freight_value,DOUBLE,该明细分配的运费金额，巴西雷亚尔；不等于物流实际成本,,0
+products,product_id,VARCHAR,商品编号，连接products,order_items.product_id → products.product_id,0
+products,product_category_name,VARCHAR,葡萄牙语品类名，连接category_translation,products.product_category_name → category_translation.product_category_name,399
+products,product_weight_g,DOUBLE,商品重量，克,,2
+products,product_length_cm,DOUBLE,商品长度，厘米,,2
+products,product_height_cm,DOUBLE,商品高度，厘米,,2
+products,product_width_cm,DOUBLE,商品宽度，厘米,,2
+sellers,seller_id,VARCHAR,卖家编号，连接sellers,order_items.seller_id → sellers.seller_id,0
+sellers,seller_state,VARCHAR,卖家州代码,,0
+category_translation,product_category_name,VARCHAR,葡萄牙语品类名，连接category_translation,products.product_category_name → category_translation.product_category_name,0
+category_translation,product_category_name_english,VARCHAR,英文品类名,,0
