@@ -7871,7 +7871,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 24px 0; }
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="1.-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E3%80%81%E7%9B%AE%E6%A0%87%E8%AF%BB%E8%80%85%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4">1. 核心问题、目标读者与数据范围<a class="anchor-link" href="#1.-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E3%80%81%E7%9B%AE%E6%A0%87%E8%AF%BB%E8%80%85%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%8C%83%E5%9B%B4">¶</a></h3><p><strong>核心问题</strong>　2017 年下单的订单里，<strong>迟到的订单评价被拉低了多少</strong>？这个差距在“送达前”和“送达后”两种评价口径下是否一样？</p>
 <p><strong>目标读者</strong>　负责履约与客服的运营同学。他们要在“加派运力、调整预计送达、优先处理超时订单”之间做取舍，需要一个能写进汇报的代价数字。本文面向业务判断，不做因果推断，也不用于卖家考核。</p>
-<p><strong>数据范围</strong>　Olist 2016—2018 真实匿名商业数据；课程固定 <strong>2017-01-01 至 2017-12-31 下单的 45,101 笔订单</strong>。分析对象为<strong>已送达、实际与预计送达日期都非空、且有评价</strong>的 <strong>43,098 笔</strong>（占 95.6%）。这是<strong>下单队列</strong>，不是送达日期或评价日期切片；比较基准是同一批订单中的<strong>准时组</strong>，不是其他年份或平台。</p>
+<p><strong>数据范围</strong>　Olist 2016—2018 真实匿名商业数据；本分析固定 <strong>2017-01-01 至 2017-12-31 下单的 45,101 笔订单</strong>。分析对象为<strong>已送达、实际与预计送达日期都非空、且有评价</strong>的 <strong>43,098 笔</strong>（占 95.6%）。这是<strong>下单队列</strong>，不是送达日期或评价日期切片；比较基准是同一批订单中的<strong>准时组</strong>，不是其他年份或平台。</p>
 <p><strong>范围漏斗</strong>　45,101 笔下单 → 43,428 笔状态为 delivered → 43,426 笔两个送达日期齐全 → <strong>43,098 笔有评价</strong>。未纳入的 2,003 笔中，1,675 笔没有实际送达时间（未送达、取消或状态异常），328 笔已送达但没有评价。</p>
 <p><strong>表与粒度</strong>　使用 <code>orders</code> 与 <code>reviews</code>。<code>orders</code> 一行＝一笔订单；<code>reviews</code> 一行＝一条源评价记录，<strong>不等于一订单一评价</strong>。按 <code>reviews.order_id → orders.order_id</code> 连接，并先把评价落到订单层（见核验 1）。<strong>评价时点不设门槛</strong>：送达前填写的评价（主要是等待期投诉）保留在主口径中，另在核验 3 报告送达后口径。</p>
 </div>
@@ -8015,7 +8015,7 @@ hr { border: none; border-top: 1px solid var(--line); margin: 24px 0; }
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="A%E3%80%80%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE">A　加载数据<a class="anchor-link" href="#A%E3%80%80%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE">¶</a></h3><p>直接读取课程包内的 Parquet 文件，用 DuckDB 建视图；不修改原始数据。</p>
+<h3 id="A%E3%80%80%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE">A　加载数据<a class="anchor-link" href="#A%E3%80%80%E5%8A%A0%E8%BD%BD%E6%95%B0%E6%8D%AE">¶</a></h3><p>直接读取数据集目录内的 Parquet 文件，用 DuckDB 建视图；不修改原始数据。</p>
 </div>
 </div>
 </div>
@@ -8035,15 +8035,14 @@ hr { border: none; border-top: 1px solid var(--line); margin: 24px 0; }
 <span class="n">project_dir</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">(),</span> <span class="o">*</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parents</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">base</span> <span class="o">/</span> <span class="n">project_name</span><span class="p">,</span>
-                      <span class="n">base</span> <span class="o">/</span> <span class="s2">"项目数据"</span> <span class="o">/</span> <span class="n">project_name</span><span class="p">,</span>
-                      <span class="n">base</span> <span class="o">/</span> <span class="s2">"学生版"</span> <span class="o">/</span> <span class="s2">"项目数据"</span> <span class="o">/</span> <span class="n">project_name</span><span class="p">):</span>
+                      <span class="n">base</span> <span class="o">/</span> <span class="s2">"项目数据"</span> <span class="o">/</span> <span class="n">project_name</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">project_name</span> <span class="ow">and</span> <span class="p">(</span><span class="n">candidate</span> <span class="o">/</span> <span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
             <span class="n">project_dir</span> <span class="o">=</span> <span class="n">candidate</span>
             <span class="k">break</span>
     <span class="k">if</span> <span class="n">project_dir</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">break</span>
 <span class="k">if</span> <span class="n">project_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">"请保留项目目录，并从项目文件夹或学生版目录打开 Notebook。"</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="s2">"请从项目根目录打开 Notebook。"</span><span class="p">)</span>
 
 <span class="n">con</span> <span class="o">=</span> <span class="n">duckdb</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">((</span><span class="n">project_dir</span> <span class="o">/</span> <span class="s2">"data"</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.parquet"</span><span class="p">)):</span>

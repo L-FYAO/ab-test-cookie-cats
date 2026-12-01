@@ -6,7 +6,7 @@ from nbconvert import HTMLExporter
 
 HERE = Path(__file__).resolve().parent
 NB = HERE / "我的分析_07电商_期中初版.ipynb"
-OUT = HERE / "作业_07电商_期中初版.html"
+OUT = HERE / "07电商_期中分析报告.html"
 
 CSS = """
 <style>

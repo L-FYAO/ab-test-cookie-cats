@@ -17,9 +17,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-BASE = Path(r"C:\Users\86187\Desktop\课程作业\数据库")
+BASE = Path(__file__).resolve().parent
 PROJ = BASE / "项目数据" / "07电商"
-OUT = BASE / "07电商_期中初版"
+OUT = BASE
 OUT.mkdir(exist_ok=True)
 
 # ── 数据 ──────────────────────────────────────────────────────────────
@@ -383,7 +383,7 @@ md(f"""### 1. 核心问题、目标读者与数据范围
 
 **目标读者**　负责履约与客服的运营同学。他们要在“加派运力、调整预计送达、优先处理超时订单”之间做取舍，需要一个能写进汇报的代价数字。本文面向业务判断，不做因果推断，也不用于卖家考核。
 
-**数据范围**　Olist 2016—2018 真实匿名商业数据；课程固定 **2017-01-01 至 2017-12-31 下单的 {n_total:,} 笔订单**。分析对象为**已送达、实际与预计送达日期都非空、且有评价**的 **{n_reviewed:,} 笔**（占 {100*n_reviewed/n_total:.1f}%）。这是**下单队列**，不是送达日期或评价日期切片；比较基准是同一批订单中的**准时组**，不是其他年份或平台。
+**数据范围**　Olist 2016—2018 真实匿名商业数据；本分析固定 **2017-01-01 至 2017-12-31 下单的 {n_total:,} 笔订单**。分析对象为**已送达、实际与预计送达日期都非空、且有评价**的 **{n_reviewed:,} 笔**（占 {100*n_reviewed/n_total:.1f}%）。这是**下单队列**，不是送达日期或评价日期切片；比较基准是同一批订单中的**准时组**，不是其他年份或平台。
 
 **范围漏斗**　{n_total:,} 笔下单 → {int(funnel.delivered_status):,} 笔状态为 delivered → {int(funnel.both_dates):,} 笔两个送达日期齐全 → **{n_reviewed:,} 笔有评价**。未纳入的 {n_total-n_reviewed:,} 笔中，{int(funnel.null_deliv):,} 笔没有实际送达时间（未送达、取消或状态异常），{int(funnel.both_dates)-n_reviewed:,} 笔已送达但没有评价。
 
@@ -436,7 +436,7 @@ md("""## 附录　代码与详细输出
 
 md("""### A　加载数据
 
-直接读取课程包内的 Parquet 文件，用 DuckDB 建视图；不修改原始数据。""")
+直接读取数据集目录内的 Parquet 文件，用 DuckDB 建视图；不修改原始数据。""")
 code(r'''from pathlib import Path
 import duckdb
 import pandas as pd
@@ -445,15 +445,14 @@ project_name = "07电商"
 project_dir = None
 for base in (Path.cwd().resolve(), *Path.cwd().resolve().parents):
     for candidate in (base, base / project_name,
-                      base / "项目数据" / project_name,
-                      base / "学生版" / "项目数据" / project_name):
+                      base / "项目数据" / project_name):
         if candidate.name == project_name and (candidate / "data").is_dir():
             project_dir = candidate
             break
     if project_dir is not None:
         break
 if project_dir is None:
-    raise FileNotFoundError("请保留项目目录，并从项目文件夹或学生版目录打开 Notebook。")
+    raise FileNotFoundError("请从项目根目录打开 Notebook。")
 
 con = duckdb.connect()
 for file in sorted((project_dir / "data").glob("*.parquet")):
