@@ -1,10 +1,20 @@
 # Cookie Cats 门槛位置 A/B 实验分析
 
-Cookie Cats 是一款三消手游。实验把游戏首个门槛从第 30 关（`gate_30`，对照组）后移到第 40 关（`gate_40`，实验组），检验这次改动是否提升用户留存。本项目用 SQL + Python 完成从建库、数据质量检查、显著性检验到分桶归因的完整分析。
+> 用 MySQL + Python + Power BI 完成一次完整的 A/B 实验：从建库、数据质量检查、显著性检验到分桶归因与上线建议。
+
+**关键词**：A/B 实验 · 留存分析 · 假设检验 · 置信区间 · 分桶归因 · MySQL · Python · Power BI
 
 数据：Kaggle *Cookie Cats A/B Test*，90,189 名用户；指标为 D1（次日）与 D7（第 7 日）留存。
 
-## 结论摘要
+![两组留存率](figures/fig1_retention.png)
+
+## 项目亮点
+
+- **先做 SRM，再谈显著**：发现两组 49.56% / 50.44% 的轻微失衡（p=0.0086），在结论中标注风险，而不是直接下“显著/不显著”的判断。
+- **不只看整体**：按首 14 天局数分桶，定位差异集中在 51–100 局的中度参与用户（D7 +4.78pp），0 局与 100+ 局几乎无差异。
+- **结论可执行**：D7 留存 gate_30 显著更高，建议保留 30 关门槛，并在上线前排查分组与日志链路。
+
+## 30 秒速览
 
 | 指标 | gate_30 | gate_40 | 绝对差 | 相对提升 | 95% CI（pp） | p | Bonferroni p |
 |---|---|---|---|---|---|---|---|
@@ -19,9 +29,17 @@ Cookie Cats 是一款三消手游。实验把游戏首个门槛从第 30 关（`
 
 完整一页结论：[report/CookieCats_ABTest_一页结论.pdf](report/CookieCats_ABTest_一页结论.pdf)
 
-## 关键图
+## 一页结论预览
 
-![两组留存率](figures/fig1_retention.png)
+![一页结论预览](figures/report_preview.png)
+
+## 我的工作
+
+- 独立完成 MySQL 建库与导入、数据质量检查、A/B 检验、分桶归因、Python 图表、Power BI 三页看板与一页结论。
+- 先定义口径再计算：留存 0/1、异常值处理、未送达 / 多评价规则写入 SQL 与报告，保证结论可复核。
+- 报告与图表不手抄数字：`scripts/build_report.py` 从 `data/cookie_cats.csv` 重算全部指标，notebook 重新生成图表。
+
+## 关键图
 
 ![分桶留存](figures/fig3_bucket_retention.png)
 
@@ -55,7 +73,7 @@ ab-test-cookie-cats/
 │   ├── build_notebook.py         # 重建 notebook
 │   ├── build_report.py           # 生成一页报告（数字从 CSV 重算）
 │   └── docx_to_pdf.ps1           # Word COM 导出 PDF 并核对页数
-└── dashboard/                    # Power BI Project 源文件（见下方状态）
+└── dashboard/                    # Power BI Project 源文件
 ```
 
 ## 复现步骤
@@ -98,13 +116,15 @@ powershell -ExecutionPolicy Bypass -File scripts/docx_to_pdf.ps1 ^
 
 ## Power BI 看板
 
-`dashboard/CookieCats_ABTest.pbip` 是 Power BI Project，三页均已生成：**P1 实验总览**（样本量、D1/D7、提升 pp、p 值、SRM 警示）、**P2 分桶分析**（各桶留存对比 + 局数分布）、**P3 结论页**（建议保留 gate_30，注明 SRM 风险）。全部定义通过官方 PBIR schema 校验。
+`dashboard/CookieCats_ABTest.pbip` 是 Power BI Project，三页均已生成：
 
-已在本机 Power BI Desktop（2.159）逐页打开验证：**P1 / P2 / P3 均正常渲染并加载真实数据**（P1 为 90,189 用户与 D1/D7 留存，P2 为分桶柱状图、局数分布与明细表，P3 为结论与建议）。
+- **P1 实验总览**：样本量、D1/D7、提升 pp、p 值、SRM 警示。
+- **P2 分桶分析**：各桶留存对比 + 局数分布。
+- **P3 结论页**：建议保留 gate_30，注明 SRM 风险。
 
-打开方式：Power BI Desktop → 打开 `dashboard/CookieCats_ABTest.pbip`；如提示数据源权限，允许访问项目内 `data/cookie_cats.csv` 后点“刷新”。首次打开若卡片显示“(空白)”，等模型加载完成或点顶部“立即刷新”即可。
+打开方式：Power BI Desktop → 打开 `dashboard/CookieCats_ABTest.pbip`；如提示数据源权限，允许访问项目内 `data/cookie_cats.csv` 后点“刷新”。
 
-> 修复记录：原 `.pbip` 的 `report.json` 缺少必需的 `themeCollection` / `resourcePackages`，且视觉对象引用了不存在的 `visualContainer/2.14.0` schema，导致打开时空白或无限加载；现已改为 `report/3.2.0` + `visualContainer/2.7.0` 并补齐主题资源包。
+> 工程说明：`.pbip` 使用 PBIR 定义（`report/3.2.0` + `visualContainer/2.7.0`），已在本机 Power BI Desktop 逐页打开验证。
 
 ## 局限
 
