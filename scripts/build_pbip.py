@@ -19,13 +19,13 @@ MODEL = DASH / f"{NAME}.SemanticModel"
 STAGE = sys.argv[1] if len(sys.argv) > 1 else "test"
 
 SCHEMA_PBIP = "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json"
-SCHEMA_PBIR = "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json"
+SCHEMA_PBIR = "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json"
 SCHEMA_PBISM = "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json"
 SCHEMA_VERSION = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json"
-SCHEMA_REPORT = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json"
+SCHEMA_REPORT = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json"
 SCHEMA_PAGES = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json"
 SCHEMA_PAGE = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json"
-SCHEMA_VISUAL = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json"
+SCHEMA_VISUAL = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json"
 
 
 def write_json(path: Path, obj) -> None:
@@ -193,12 +193,15 @@ def field_measure(name):
     }
 
 
-def proj_col(prop):
-    return {
+def proj_col(prop, active=False):
+    proj = {
         "field": field_col(prop),
         "queryRef": f"cookie_cats.{prop}",
         "nativeQueryRef": prop,
     }
+    if active:
+        proj["active"] = True
+    return proj
 
 
 def proj_measure(name):
@@ -253,10 +256,10 @@ def card(label, x, y, w, h, measure):
 
 
 def bar_chart(label, x, y, w, h, category, measures, series=None, chart="barChart"):
-    state = {"Category": {"projections": [proj_col(category)]},
+    state = {"Category": {"projections": [proj_col(category, active=True)]},
              "Y": {"projections": [proj_measure(m) for m in measures]}}
     if series:
-        state["Series"] = {"projections": [proj_col(series)]}
+        state["Series"] = {"projections": [proj_col(series, active=True)]}
     return {
         "name": oid(label),
         "position": {"x": x, "y": y, "z": 0, "width": w, "height": h, "tabOrder": 0},
@@ -488,15 +491,38 @@ def build():
     })
     write_json(REPORT / "definition" / "report.json", {
         "$schema": SCHEMA_REPORT,
+        "themeCollection": {
+            "baseTheme": {
+                "name": "CY24SU10",
+                "reportVersionAtImport": {
+                    "visual": "2.7.0",
+                    "page": "2.1.0",
+                    "report": "3.2.0",
+                },
+                "type": "SharedResources",
+            }
+        },
         "objects": {
             "section": [{"properties": {"verticalAlignment": {"expr": {"Literal": {"Value": "'Top'"}}}}}],
-            "outspacePane": [{"properties": {"expanded": {"expr": {"Literal": {"Value": "false"}}}}}],
         },
+        "resourcePackages": [
+            {
+                "name": "SharedResources",
+                "type": "SharedResources",
+                "items": [
+                    {
+                        "name": "CY24SU10",
+                        "path": "BaseThemes/CY24SU10.json",
+                        "type": "BaseTheme",
+                    }
+                ],
+            }
+        ],
         "settings": {
+            "allowChangeFilterTypes": True,
             "useStylableVisualContainerHeader": True,
             "exportDataMode": "AllowSummarized",
             "defaultDrillFilterOtherVisuals": True,
-            "allowChangeFilterTypes": True,
             "useEnhancedTooltips": True,
             "useDefaultAggregateDisplayName": True,
         },

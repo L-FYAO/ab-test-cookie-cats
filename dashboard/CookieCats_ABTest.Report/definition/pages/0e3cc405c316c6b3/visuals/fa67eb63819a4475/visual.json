@@ -1,5 +1,5 @@
 {
- "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
  "name": "fa67eb63819a4475",
  "position": {
   "x": 24,
@@ -27,7 +27,8 @@
         }
        },
        "queryRef": "cookie_cats.局数分桶",
-       "nativeQueryRef": "局数分桶"
+       "nativeQueryRef": "局数分桶",
+       "active": true
       }
      ]
     },
@@ -63,7 +64,8 @@
         }
        },
        "queryRef": "cookie_cats.version",
-       "nativeQueryRef": "version"
+       "nativeQueryRef": "version",
+       "active": true
       }
      ]
     }

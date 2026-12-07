@@ -1,5 +1,16 @@
 {
- "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+ "themeCollection": {
+  "baseTheme": {
+   "name": "CY24SU10",
+   "reportVersionAtImport": {
+    "visual": "2.7.0",
+    "page": "2.1.0",
+    "report": "3.2.0"
+   },
+   "type": "SharedResources"
+  }
+ },
  "objects": {
   "section": [
    {
@@ -13,26 +24,26 @@
      }
     }
    }
-  ],
-  "outspacePane": [
-   {
-    "properties": {
-     "expanded": {
-      "expr": {
-       "Literal": {
-        "Value": "false"
-       }
-      }
-     }
-    }
-   }
   ]
  },
+ "resourcePackages": [
+  {
+   "name": "SharedResources",
+   "type": "SharedResources",
+   "items": [
+    {
+     "name": "CY24SU10",
+     "path": "BaseThemes/CY24SU10.json",
+     "type": "BaseTheme"
+    }
+   ]
+  }
+ ],
  "settings": {
+  "allowChangeFilterTypes": true,
   "useStylableVisualContainerHeader": true,
   "exportDataMode": "AllowSummarized",
   "defaultDrillFilterOtherVisuals": true,
-  "allowChangeFilterTypes": true,
   "useEnhancedTooltips": true,
   "useDefaultAggregateDisplayName": true
  }

@@ -96,11 +96,15 @@ powershell -ExecutionPolicy Bypass -File scripts/docx_to_pdf.ps1 ^
 
 `build_report.py` 不手抄任何数字，全部从 `data/cookie_cats.csv` 重算；PDF 导出脚本同时用 Word 统计页数，用于确认报告保持一页。
 
-## Power BI 看板状态
+## Power BI 看板
 
-`dashboard/` 内含 Power BI Project（`.pbip`）语义模型与报告定义，计划三页：**P1 实验总览**（样本量、D1/D7、提升 pp、p 值、SRM 警示）、**P2 分桶分析**（各桶留存对比 + 局数分布）、**P3 结论页**（建议保留 gate_30，注明 SRM 风险）。
+`dashboard/CookieCats_ABTest.pbip` 是 Power BI Project，三页均已生成：**P1 实验总览**（样本量、D1/D7、提升 pp、p 值、SRM 警示）、**P2 分桶分析**（各桶留存对比 + 局数分布）、**P3 结论页**（建议保留 gate_30，注明 SRM 风险）。全部定义通过官方 PBIR schema 校验。
 
-当前状态：本机 Power BI Desktop 打开项目时卡顿，页面尚未完成渲染验证，暂不作为交付物；同一套结论与图已由 notebook 与一页报告完整覆盖。
+已在本机 Power BI Desktop（2.159）实际打开验证：P1 总览页与 P3 结论页正常渲染，P1 已加载真实数据（90,189 用户、D1/D7 留存率、SRM 警示）。P2 使用同一套语义模型与定义，未逐页截图。
+
+打开方式：Power BI Desktop → 打开 `dashboard/CookieCats_ABTest.pbip`；如提示数据源权限，允许访问项目内 `data/cookie_cats.csv` 后点“刷新”。
+
+> 修复记录：原 `.pbip` 的 `report.json` 缺少必需的 `themeCollection` / `resourcePackages`，且视觉对象引用了不存在的 `visualContainer/2.14.0` schema，导致打开时空白或无限加载；现已改为 `report/3.2.0` + `visualContainer/2.7.0` 并补齐主题资源包。
 
 ## 局限
 
