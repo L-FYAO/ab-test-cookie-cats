@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "a153f82f4b1a1b0d",
+ "position": {
+  "x": 648,
+  "y": 300,
+  "z": 0,
+  "width": 608,
+  "height": 24,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "检验结论（两比例 z 检验 + Bonferroni）",
+          "textStyle": {
+           "fontSize": "12pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

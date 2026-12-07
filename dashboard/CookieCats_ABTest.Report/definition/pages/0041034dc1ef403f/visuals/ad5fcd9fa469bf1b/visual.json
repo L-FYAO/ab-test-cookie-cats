@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "ad5fcd9fa469bf1b",
+ "position": {
+  "x": 24,
+  "y": 76,
+  "z": 0,
+  "width": 1232,
+  "height": 56,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "建议：保留 gate_30（30 关门槛），但先排查 SRM 再全量上线",
+          "textStyle": {
+           "fontSize": "19pt",
+           "fontWeight": "bold",
+           "color": "#047857"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

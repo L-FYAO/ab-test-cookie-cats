@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "268ecf3426d285ce",
+ "position": {
+  "x": 336,
+  "y": 96,
+  "z": 0,
+  "width": 296,
+  "height": 92,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "card",
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "gate_30 用户数"
+        }
+       },
+       "queryRef": "cookie_cats.gate_30 用户数",
+       "nativeQueryRef": "gate_30 用户数"
+      }
+     ]
+    }
+   }
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

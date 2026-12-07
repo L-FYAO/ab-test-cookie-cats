@@ -1,0 +1,74 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "fa2c3a71b12432dd",
+ "position": {
+  "x": 436,
+  "y": 152,
+  "z": 0,
+  "width": 392,
+  "height": 210,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "证据",
+          "textStyle": {
+           "fontSize": "14pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "两比例 z 检验，Bonferroni 校正（α' = 0.025）后 D7 仍显著。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "D7 差值 95% CI [+0.31, +1.33]pp，不含 0。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "分桶：提升集中在 11–100 局用户，51–100 桶 D7 +4.78pp；0 局与 100+ 桶几乎无差。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

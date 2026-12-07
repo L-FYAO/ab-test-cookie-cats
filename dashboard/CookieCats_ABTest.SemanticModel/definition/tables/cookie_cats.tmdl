@@ -1,0 +1,128 @@
+table cookie_cats
+	lineageTag: 6ce7d8aa-9a46-40e9-99d4-d2f8d6a2a2b7
+
+	column userid
+		dataType: int64
+		formatString: 0
+		lineageTag: a5dffe98-3e2a-4d32-85fe-5404613a07cd
+		summarizeBy: none
+		sourceColumn: userid
+
+		annotation SummarizationSetBy = Automatic
+
+	column version
+		dataType: string
+		lineageTag: 31aee1bf-edf3-4d0f-8806-e85431f4b6ac
+		summarizeBy: none
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column sum_gamerounds
+		dataType: int64
+		formatString: 0
+		lineageTag: cda5bf10-4c82-49ec-b87d-82d59e58e367
+		summarizeBy: none
+		sourceColumn: sum_gamerounds
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_1
+		dataType: boolean
+		lineageTag: b6511742-683a-425d-9428-4aaadf6bc015
+		summarizeBy: none
+		sourceColumn: retention_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_7
+		dataType: boolean
+		lineageTag: 544afe34-ae5e-45b8-9638-44a8bedad95a
+		summarizeBy: none
+		sourceColumn: retention_7
+
+		annotation SummarizationSetBy = Automatic
+
+	column '局数分桶' = SWITCH(TRUE(), cookie_cats[sum_gamerounds] = 0, "0", cookie_cats[sum_gamerounds] <= 10, "1-10", cookie_cats[sum_gamerounds] <= 50, "11-50", cookie_cats[sum_gamerounds] <= 100, "51-100", "100+")
+		dataType: string
+		lineageTag: 044ba9f8-6c70-4cef-98fb-715615491187
+		sortByColumn: 局数分桶排序
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '局数分桶排序' = SWITCH(TRUE(), cookie_cats[sum_gamerounds] = 0, 1, cookie_cats[sum_gamerounds] <= 10, 2, cookie_cats[sum_gamerounds] <= 50, 3, cookie_cats[sum_gamerounds] <= 100, 4, 5)
+		dataType: int64
+		lineageTag: 924da24f-396e-45c0-8633-62bf23e61311
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column '局数区间' = MIN(FLOOR(cookie_cats[sum_gamerounds], 25), 500)
+		dataType: int64
+		lineageTag: b7e6bd85-b7d1-4557-b3e5-5374a3ad0b87
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	measure '用户数' = COUNTROWS(cookie_cats)
+		formatString: #,0
+		lineageTag: 53435717-ce44-49b2-824b-a1e45c5d3e30
+
+	measure 'gate_30 用户数' = CALCULATE([用户数], cookie_cats[version] = "gate_30")
+		formatString: #,0
+		lineageTag: c6fd1bca-d880-4340-9010-3d901d88303a
+
+	measure 'gate_40 用户数' = CALCULATE([用户数], cookie_cats[version] = "gate_40")
+		formatString: #,0
+		lineageTag: 40ca983d-f936-4333-b5bd-2b3d6da36e84
+
+	measure 'D1 留存人数' = CALCULATE([用户数], cookie_cats[retention_1] = TRUE())
+		formatString: #,0
+		lineageTag: e4a1f435-4727-4dfc-98b9-4105d9e95bc5
+
+	measure 'D7 留存人数' = CALCULATE([用户数], cookie_cats[retention_7] = TRUE())
+		formatString: #,0
+		lineageTag: acc61bc3-4678-4a51-bd91-a4ae796be12b
+
+	measure 'D1 留存率' = DIVIDE([D1 留存人数], [用户数])
+		formatString: 0.00%
+		lineageTag: 2596b18a-ddef-45b4-91d1-d9bb35a6ae31
+
+	measure 'D7 留存率' = DIVIDE([D7 留存人数], [用户数])
+		formatString: 0.00%
+		lineageTag: 2262489c-67aa-4ba3-928e-82d2ae5f3331
+
+	measure 'D1 gate_30' = CALCULATE([D1 留存率], cookie_cats[version] = "gate_30")
+		formatString: 0.00%
+		lineageTag: 6e332e60-162a-42bd-9077-bb23174f1a97
+
+	measure 'D1 gate_40' = CALCULATE([D1 留存率], cookie_cats[version] = "gate_40")
+		formatString: 0.00%
+		lineageTag: 20516233-04b1-44eb-99e5-3f63c2a1cf3b
+
+	measure 'D7 gate_30' = CALCULATE([D7 留存率], cookie_cats[version] = "gate_30")
+		formatString: 0.00%
+		lineageTag: 8f7843f4-97dc-48c6-a5cb-8b61a5ea0f34
+
+	measure 'D7 gate_40' = CALCULATE([D7 留存率], cookie_cats[version] = "gate_40")
+		formatString: 0.00%
+		lineageTag: cf897297-a5ff-41d0-b095-bdb8fb2c6e89
+
+	measure 'D1 差(pp)' = ([D1 gate_30] - [D1 gate_40]) * 100
+		formatString: +0.00;-0.00;0.00
+		lineageTag: d0ed1f78-f798-4071-89fd-4f44d54455fd
+
+	measure 'D7 差(pp)' = ([D7 gate_30] - [D7 gate_40]) * 100
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 8944e1b0-ab3a-47d1-9f4a-6c1e95d4c24c
+
+	partition cookie_cats = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:/Users/86187/Desktop/lianxi/jianli/_projects/ab-test-cookie-cats/data/cookie_cats.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"userid", Int64.Type}, {"version", type text}, {"sum_gamerounds", Int64.Type}, {"retention_1", type logical}, {"retention_7", type logical}})
+				in
+					Typed

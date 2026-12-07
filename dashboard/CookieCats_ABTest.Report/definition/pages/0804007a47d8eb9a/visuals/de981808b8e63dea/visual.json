@@ -1,0 +1,70 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "de981808b8e63dea",
+ "position": {
+  "x": 24,
+  "y": 326,
+  "z": 0,
+  "width": 600,
+  "height": 304,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "barChart",
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "version"
+        }
+       },
+       "queryRef": "cookie_cats.version",
+       "nativeQueryRef": "version"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "D1 留存率"
+        }
+       },
+       "queryRef": "cookie_cats.D1 留存率",
+       "nativeQueryRef": "D1 留存率"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "D7 留存率"
+        }
+       },
+       "queryRef": "cookie_cats.D7 留存率",
+       "nativeQueryRef": "D7 留存率"
+      }
+     ]
+    }
+   }
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

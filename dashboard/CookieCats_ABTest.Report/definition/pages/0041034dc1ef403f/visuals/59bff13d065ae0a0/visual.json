@@ -1,0 +1,98 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "59bff13d065ae0a0",
+ "position": {
+  "x": 24,
+  "y": 386,
+  "z": 0,
+  "width": 1232,
+  "height": 230,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "局限",
+          "textStyle": {
+           "fontSize": "14pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• 单个游戏、14 天窗口：不能外推到长期留存或收入。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• 留存为 0/1 变量，无法区分回访频次与游戏时长。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• 存在轻微 SRM（p = 0.0086），分配或日志链路可能有细节问题，结论稳健性下降。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#B45309"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• 分桶为探索性分析，未做多重比较校正；应作为定位线索，不作为独立结论。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "复现：MySQL 建库导入 → SQL 分组/分桶/SRM → Notebook z 检验与 CI → Power BI 看板；步骤见 README。",
+          "textStyle": {
+           "fontSize": "10pt",
+           "fontWeight": "normal",
+           "color": "#6B7280"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

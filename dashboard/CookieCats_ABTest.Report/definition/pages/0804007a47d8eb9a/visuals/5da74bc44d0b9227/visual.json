@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "5da74bc44d0b9227",
+ "position": {
+  "x": 24,
+  "y": 300,
+  "z": 0,
+  "width": 600,
+  "height": 24,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "两组留存率对比",
+          "textStyle": {
+           "fontSize": "12pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

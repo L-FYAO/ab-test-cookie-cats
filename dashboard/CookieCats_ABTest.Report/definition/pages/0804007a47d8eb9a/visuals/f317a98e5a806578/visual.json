@@ -1,0 +1,62 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "f317a98e5a806578",
+ "position": {
+  "x": 960,
+  "y": 96,
+  "z": 0,
+  "width": 296,
+  "height": 92,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "SRM 检验",
+          "textStyle": {
+           "fontSize": "10pt",
+           "fontWeight": "bold",
+           "color": "#92400E"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "p = 0.0086",
+          "textStyle": {
+           "fontSize": "18pt",
+           "fontWeight": "bold",
+           "color": "#B45309"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "轻微失衡，需排查分群链路",
+          "textStyle": {
+           "fontSize": "9pt",
+           "fontWeight": "normal",
+           "color": "#92400E"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

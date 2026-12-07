@@ -1,0 +1,74 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "71897edecee492eb",
+ "position": {
+  "x": 848,
+  "y": 152,
+  "z": 0,
+  "width": 408,
+  "height": 210,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "行动",
+          "textStyle": {
+           "fontSize": "14pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "1. 保留 30 关门槛，不做 40 关改动。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "2. 上线前核查分流日志：44,700 vs 45,489（p = 0.0086）的 SRM 来源。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "3. 复跑一轮实验，延长观察窗口并加入付费/时长指标。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

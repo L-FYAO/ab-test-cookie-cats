@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "9c8cebfa52ab12e3",
+ "position": {
+  "x": 24,
+  "y": 690,
+  "z": 0,
+  "width": 1232,
+  "height": 20,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Cookie Cats A/B Test · 个人分析项目｜数据仅用于学习",
+          "textStyle": {
+           "fontSize": "9pt",
+           "fontWeight": "normal",
+           "color": "#9CA3AF"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

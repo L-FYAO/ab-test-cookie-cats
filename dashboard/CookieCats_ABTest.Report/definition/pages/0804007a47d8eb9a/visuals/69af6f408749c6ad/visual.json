@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "69af6f408749c6ad",
+ "position": {
+  "x": 24,
+  "y": 690,
+  "z": 0,
+  "width": 1232,
+  "height": 20,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "数据：Cookie Cats / 90,189 名用户｜SQL: MySQL 8.0｜统计口径见 README",
+          "textStyle": {
+           "fontSize": "9pt",
+           "fontWeight": "normal",
+           "color": "#9CA3AF"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

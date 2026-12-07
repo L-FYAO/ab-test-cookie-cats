@@ -1,0 +1,74 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "fa67eb63819a4475",
+ "position": {
+  "x": 24,
+  "y": 118,
+  "z": 0,
+  "width": 620,
+  "height": 322,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "clusteredColumnChart",
+  "query": {
+   "queryState": {
+    "Category": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "局数分桶"
+        }
+       },
+       "queryRef": "cookie_cats.局数分桶",
+       "nativeQueryRef": "局数分桶"
+      }
+     ]
+    },
+    "Y": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "D7 留存率"
+        }
+       },
+       "queryRef": "cookie_cats.D7 留存率",
+       "nativeQueryRef": "D7 留存率"
+      }
+     ]
+    },
+    "Series": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "version"
+        }
+       },
+       "queryRef": "cookie_cats.version",
+       "nativeQueryRef": "version"
+      }
+     ]
+    }
+   }
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

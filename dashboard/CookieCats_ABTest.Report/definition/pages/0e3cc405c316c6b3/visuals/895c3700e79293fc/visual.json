@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+ "name": "895c3700e79293fc",
+ "position": {
+  "x": 24,
+  "y": 92,
+  "z": 0,
+  "width": 620,
+  "height": 24,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "各桶 D7 留存率",
+          "textStyle": {
+           "fontSize": "12pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}
