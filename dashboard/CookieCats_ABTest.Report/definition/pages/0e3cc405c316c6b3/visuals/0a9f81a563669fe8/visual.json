@@ -1,0 +1,86 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "0a9f81a563669fe8",
+ "position": {
+  "x": 24,
+  "y": 452,
+  "z": 0,
+  "width": 620,
+  "height": 150,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "发现",
+          "textStyle": {
+           "fontSize": "13pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• D7 提升集中在 11–100 局：51–100 桶 +4.78pp（z ≈ 5.1），11–50 桶 +1.21pp",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• 0 局与 1–10 局桶两组几乎无差异，100+ 桶也接近 0",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "• D1 的差异较小（+0.59pp），同样主要来自 51–100 桶（+1.60pp）",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "结论：门槛位置主要影响“中度参与”用户的 7 日回访，而非完全不玩或重度用户。",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "bold",
+           "color": "#047857"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

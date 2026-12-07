@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "0834850f4813720e",
+ "position": {
+  "x": 24,
+  "y": 16,
+  "z": 0,
+  "width": 900,
+  "height": 44,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "Cookie Cats 门槛位置 A/B 实验 · 总览",
+          "textStyle": {
+           "fontSize": "22pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

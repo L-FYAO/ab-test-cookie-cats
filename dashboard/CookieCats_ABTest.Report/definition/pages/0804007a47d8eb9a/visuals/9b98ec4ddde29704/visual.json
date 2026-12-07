@@ -1,0 +1,134 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "9b98ec4ddde29704",
+ "position": {
+  "x": 648,
+  "y": 378,
+  "z": 0,
+  "width": 608,
+  "height": 278,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "textbox",
+  "objects": {
+   "general": [
+    {
+     "properties": {
+      "paragraphs": [
+       {
+        "textRuns": [
+         {
+          "value": "D1 次日留存 ",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         },
+         {
+          "value": "+0.59pp",
+          "textStyle": {
+           "fontSize": "11pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         },
+         {
+          "value": "，p = 0.074 → ",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         },
+         {
+          "value": "不显著",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "bold",
+           "color": "#6B7280"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "D7 7日留存 ",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         },
+         {
+          "value": "+0.82pp（相对 +4.5%）",
+          "textStyle": {
+           "fontSize": "11pt",
+           "fontWeight": "bold",
+           "color": "#111827"
+          }
+         },
+         {
+          "value": "，p = 0.0016 → ",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         },
+         {
+          "value": "显著",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "bold",
+           "color": "#047857"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "D7 差值 95% CI：[+0.31, +1.33]pp，不含 0",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "Bonferroni 校正后 D7 仍显著（α' = 0.025）",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#374151"
+          }
+         }
+        ]
+       },
+       {
+        "textRuns": [
+         {
+          "value": "SRM：44,700 vs 45,489，p = 0.0086 → 分配轻度失衡，上线前先排查；结论按“方向 + 风险”解读",
+          "textStyle": {
+           "fontSize": "10.5pt",
+           "fontWeight": "normal",
+           "color": "#B45309"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "drillFilterOtherVisuals": true
+ }
+}

@@ -1,0 +1,9 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: zh-CN
+
+	annotation PBI_QueryOrder = ["cookie_cats"]
+
+ref table cookie_cats

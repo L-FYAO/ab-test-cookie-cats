@@ -1,0 +1,38 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+ "name": "29857f434f04b04d",
+ "position": {
+  "x": 960,
+  "y": 222,
+  "z": 0,
+  "width": 296,
+  "height": 116,
+  "tabOrder": 0
+ },
+ "visual": {
+  "visualType": "card",
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "cookie_cats"
+          }
+         },
+         "Property": "D7 gate_40"
+        }
+       },
+       "queryRef": "cookie_cats.D7 gate_40",
+       "nativeQueryRef": "D7 gate_40"
+      }
+     ]
+    }
+   }
+  },
+  "drillFilterOtherVisuals": true
+ }
+}
