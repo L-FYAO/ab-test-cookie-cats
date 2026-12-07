@@ -3,14 +3,14 @@
  "name": "de981808b8e63dea",
  "position": {
   "x": 24,
-  "y": 326,
+  "y": 378,
   "z": 0,
   "width": 600,
-  "height": 304,
+  "height": 278,
   "tabOrder": 0
  },
  "visual": {
-  "visualType": "barChart",
+  "visualType": "clusteredBarChart",
   "query": {
    "queryState": {
     "Category": {

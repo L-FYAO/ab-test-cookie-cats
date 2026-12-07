@@ -1,5 +1,7 @@
 # Cookie Cats 门槛位置 A/B 实验分析
 
+
+
 Cookie Cats 是一款三消手游。实验把游戏首个门槛从第 30 关（`gate_30`，对照组）后移到第 40 关（`gate_40`，实验组），检验这次改动是否提升用户留存。本项目用 SQL + Python 完成从建库、数据质量检查、显著性检验到分桶归因的完整分析。
 
 数据：Kaggle *Cookie Cats A/B Test*，90,189 名用户；指标为 D1（次日）与 D7（第 7 日）留存。
@@ -100,9 +102,9 @@ powershell -ExecutionPolicy Bypass -File scripts/docx_to_pdf.ps1 ^
 
 `dashboard/CookieCats_ABTest.pbip` 是 Power BI Project，三页均已生成：**P1 实验总览**（样本量、D1/D7、提升 pp、p 值、SRM 警示）、**P2 分桶分析**（各桶留存对比 + 局数分布）、**P3 结论页**（建议保留 gate_30，注明 SRM 风险）。全部定义通过官方 PBIR schema 校验。
 
-已在本机 Power BI Desktop（2.159）实际打开验证：P1 总览页与 P3 结论页正常渲染，P1 已加载真实数据（90,189 用户、D1/D7 留存率、SRM 警示）。P2 使用同一套语义模型与定义，未逐页截图。
+已在本机 Power BI Desktop（2.159）逐页打开验证：**P1 / P2 / P3 均正常渲染并加载真实数据**（P1 为 90,189 用户与 D1/D7 留存，P2 为分桶柱状图、局数分布与明细表，P3 为结论与建议）。
 
-打开方式：Power BI Desktop → 打开 `dashboard/CookieCats_ABTest.pbip`；如提示数据源权限，允许访问项目内 `data/cookie_cats.csv` 后点“刷新”。
+打开方式：Power BI Desktop → 打开 `dashboard/CookieCats_ABTest.pbip`；如提示数据源权限，允许访问项目内 `data/cookie_cats.csv` 后点“刷新”。首次打开若卡片显示“(空白)”，等模型加载完成或点顶部“立即刷新”即可。
 
 > 修复记录：原 `.pbip` 的 `report.json` 缺少必需的 `themeCollection` / `resourcePackages`，且视觉对象引用了不存在的 `visualContainer/2.14.0` schema，导致打开时空白或无限加载；现已改为 `report/3.2.0` + `visualContainer/2.7.0` 并补齐主题资源包。
 

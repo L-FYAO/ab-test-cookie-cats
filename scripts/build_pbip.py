@@ -306,10 +306,10 @@ def page1(test=False):
                 "gate_30（30 关，对照） vs gate_40（40 关，实验）｜样本 90,189 人｜"
                 "α = 0.05，两指标 Bonferroni α' = 0.025", 10.5, False, "#6B7280")]}
         ]),
-        card("p1-k1", 24, 96, 296, 92, "用户数"),
-        card("p1-k2", 336, 96, 296, 92, "gate_30 用户数"),
-        card("p1-k3", 648, 96, 296, 92, "gate_40 用户数"),
-        textbox("p1-srm", 960, 96, 296, 92, [
+        card("p1-k1", 24, 96, 296, 116, "用户数"),
+        card("p1-k2", 336, 96, 296, 116, "gate_30 用户数"),
+        card("p1-k3", 648, 96, 296, 116, "gate_40 用户数"),
+        textbox("p1-srm", 960, 96, 296, 116, [
             {"runs": [run("SRM 检验", 10, True, "#92400E")]},
             {"runs": [run("p = 0.0086", 18, True, "#B45309")]},
             {"runs": [run("轻微失衡，需排查分群链路", 9, False, "#92400E")]},
@@ -335,19 +335,19 @@ def page1(test=False):
         return page(oid("page-p1"), "P1 实验总览", v)
 
     v += [
-        card("p1-d1-30", 24, 196, 296, 92, "D1 gate_30"),
-        card("p1-d1-40", 336, 196, 296, 92, "D1 gate_40"),
-        card("p1-d7-30", 648, 196, 296, 92, "D7 gate_30"),
-        card("p1-d7-40", 960, 196, 296, 92, "D7 gate_40"),
-        textbox("p1-chart-title", 24, 300, 600, 24, [
+        card("p1-d1-30", 24, 222, 296, 116, "D1 gate_30"),
+        card("p1-d1-40", 336, 222, 296, 116, "D1 gate_40"),
+        card("p1-d7-30", 648, 222, 296, 116, "D7 gate_30"),
+        card("p1-d7-40", 960, 222, 296, 116, "D7 gate_40"),
+        textbox("p1-chart-title", 24, 352, 600, 24, [
             {"runs": [run("两组留存率对比", 12, True, "#111827")]}
         ]),
-        bar_chart("p1-chart", 24, 326, 600, 304, "version",
-                  ["D1 留存率", "D7 留存率"]),
-        textbox("p1-concl-title", 648, 300, 608, 24, [
+        bar_chart("p1-chart", 24, 378, 600, 278, "version",
+                  ["D1 留存率", "D7 留存率"], chart="clusteredBarChart"),
+        textbox("p1-concl-title", 648, 352, 608, 24, [
             {"runs": [run("检验结论（两比例 z 检验 + Bonferroni）", 12, True, "#111827")]}
         ]),
-        textbox("p1-concl", 648, 326, 608, 304, [
+        textbox("p1-concl", 648, 378, 608, 278, [
             {"runs": [run("D1 次日留存 ", 10.5, False, "#374151"),
                       run("+0.59pp", 11, True, "#111827"),
                       run("，p = 0.074 → ", 10.5, False, "#374151"),
